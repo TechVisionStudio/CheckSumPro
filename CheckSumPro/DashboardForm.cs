@@ -83,7 +83,19 @@ namespace CheckSumPro
             {
                 DataPropertyName = nameof(ScanSummary.MachineName),
                 HeaderText = "Machine",
-                Width = 120
+                Width = 115
+            });
+            dgvRecentScans.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ScanSummary.IpAddress),
+                HeaderText = "IP Address",
+                Width = 110
+            });
+            dgvRecentScans.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ScanSummary.MACAddress),
+                HeaderText = "MAC Address",
+                Width = 130
             });
             dgvRecentScans.Columns.Add(new DataGridViewTextBoxColumn
             {

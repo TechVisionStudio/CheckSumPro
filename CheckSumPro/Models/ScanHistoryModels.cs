@@ -8,6 +8,8 @@ namespace CheckSumPro.Models
         public string ScanSourceDisplay => string.IsNullOrWhiteSpace(ScanSource) ? "Legacy" : ScanSource;
         public string? ScanNotes { get; set; }
         public string MachineName { get; set; } = string.Empty;
+        public string IpAddress { get; set; } = string.Empty;
+        public string MACAddress { get; set; } = string.Empty;
         public string DirectoryPath { get; set; } = string.Empty;
         public DateTime StartedOn { get; set; }
         public DateTime EndedOn { get; set; }
@@ -70,6 +72,9 @@ namespace CheckSumPro.Models
         public string FilePath { get; set; } = string.Empty;
         public string FileAbsolutePath { get; set; } = string.Empty;
         public DateTime? CreatedOn { get; set; }
+        public string MachineName { get; set; } = string.Empty;
+        public string IpAddress { get; set; } = string.Empty;
+        public string MACAddress { get; set; } = string.Empty;
     }
 
     public sealed class ScanComparisonResult
@@ -101,6 +106,8 @@ namespace CheckSumPro.Models
         public string FileExtension { get; set; } = string.Empty;
         public DateTime? LastModifiedOn { get; set; }
         public string MachineName { get; set; } = string.Empty;
+        public string IpAddress { get; set; } = string.Empty;
+        public string MACAddress { get; set; } = string.Empty;
         public string DirectoryPath { get; set; } = string.Empty;
         public string FileRelativePath { get; set; } = string.Empty;
         public string FileAbsolutePath { get; set; } = string.Empty;

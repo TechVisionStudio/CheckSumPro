@@ -231,6 +231,8 @@ namespace CheckSumPro.Services
                         [ScanSource],
                         [ScanNotes],
                         [MachineName],
+                        [IpAddress],
+                        [MACAddress],
                         [DirectoryPath],
                         [CreatedOn],
                         [Id],
@@ -249,7 +251,9 @@ namespace CheckSumPro.Services
                     MAX([Id]) AS [LastRecordId],
                     SUM([FileSize]) AS [TotalSizeBytes],
                     MAX([ScanSource]) AS [ScanSource],
-                    MAX([ScanNotes]) AS [ScanNotes]
+                    MAX([ScanNotes]) AS [ScanNotes],
+                    MAX([IpAddress]) AS [IpAddress],
+                    MAX([MACAddress]) AS [MACAddress]
                 FROM ScanGroups
                 GROUP BY [ScanKey], [MachineName], [DirectoryPath]
                 ORDER BY MIN([CreatedOn]) DESC, MIN([Id]) DESC;
@@ -273,7 +277,9 @@ namespace CheckSumPro.Services
                     LastRecordId = reader.GetInt64(8),
                     TotalSizeBytes = reader.IsDBNull(9) ? null : reader.GetInt64(9),
                     ScanSource = reader.IsDBNull(10) ? null : reader.GetString(10),
-                    ScanNotes = reader.IsDBNull(11) ? null : reader.GetString(11)
+                    ScanNotes = reader.IsDBNull(11) ? null : reader.GetString(11),
+                    IpAddress = reader.IsDBNull(12) ? string.Empty : reader.GetString(12),
+                    MACAddress = reader.IsDBNull(13) ? string.Empty : reader.GetString(13)
                 });
             }
 

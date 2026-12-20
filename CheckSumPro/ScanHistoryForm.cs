@@ -103,6 +103,18 @@ namespace CheckSumPro
             {
                 DataPropertyName = nameof(ScanSummary.MachineName),
                 HeaderText = "Machine",
+                Width = 120
+            });
+            dgvScans.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ScanSummary.IpAddress),
+                HeaderText = "IP Address",
+                Width = 110
+            });
+            dgvScans.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ScanSummary.MACAddress),
+                HeaderText = "MAC Address",
                 Width = 130
             });
             dgvScans.Columns.Add(new DataGridViewTextBoxColumn
@@ -227,6 +239,24 @@ namespace CheckSumPro
                 HeaderText = "Created On",
                 Width = 135,
                 DefaultCellStyle = new DataGridViewCellStyle { Format = "yyyy-MM-dd HH:mm:ss" }
+            });
+            dgvComparison.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ScanComparisonRow.MachineName),
+                HeaderText = "Machine",
+                Width = 115
+            });
+            dgvComparison.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ScanComparisonRow.IpAddress),
+                HeaderText = "IP Address",
+                Width = 110
+            });
+            dgvComparison.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ScanComparisonRow.MACAddress),
+                HeaderText = "MAC Address",
+                Width = 130
             });
             dgvComparison.Columns.Add(new DataGridViewTextBoxColumn
             {

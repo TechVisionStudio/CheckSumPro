@@ -56,7 +56,19 @@ namespace CheckSumPro
             {
                 DataPropertyName = nameof(FileHashRecord.MachineName),
                 HeaderText = "Machine",
-                Width = 120
+                Width = 115
+            });
+            dgvMatches.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(FileHashRecord.IpAddress),
+                HeaderText = "IP Address",
+                Width = 110
+            });
+            dgvMatches.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(FileHashRecord.MACAddress),
+                HeaderText = "MAC Address",
+                Width = 130
             });
             dgvMatches.Columns.Add(new DataGridViewTextBoxColumn
             {

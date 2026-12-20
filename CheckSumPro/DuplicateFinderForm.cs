@@ -92,6 +92,18 @@ namespace CheckSumPro
             });
             dgvDuplicates.Columns.Add(new DataGridViewTextBoxColumn
             {
+                DataPropertyName = nameof(DuplicateFileRow.IpAddress),
+                HeaderText = "IP Address",
+                Width = 110
+            });
+            dgvDuplicates.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(DuplicateFileRow.MACAddress),
+                HeaderText = "MAC Address",
+                Width = 130
+            });
+            dgvDuplicates.Columns.Add(new DataGridViewTextBoxColumn
+            {
                 DataPropertyName = nameof(DuplicateFileRow.FileRelativePath),
                 HeaderText = "Relative Path",
                 Width = 220
@@ -243,6 +255,8 @@ namespace CheckSumPro
                             : rec.FileExtension,
                         LastModifiedOn = rec.LastModifiedOn,
                         MachineName = rec.MachineName,
+                        IpAddress = rec.IpAddress,
+                        MACAddress = rec.MACAddress,
                         DirectoryPath = rec.DirectoryPath,
                         FileRelativePath = rec.FileRelativePath,
                         FileAbsolutePath = rec.FileAbsolutePath,

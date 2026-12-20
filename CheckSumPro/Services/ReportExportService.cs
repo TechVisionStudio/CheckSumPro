@@ -13,7 +13,7 @@ namespace CheckSumPro.Services
             "Status", "Hash Match", "File Name", "Previous File Name", "Extension",
             "File Size (Bytes)", "File Size", "Previous Size", "Size Change", "Last Modified", "Relative Path",
             "Details", "Current SHA-256", "Previous SHA-256", "MD5", "SHA-1", "SHA-512",
-            "Created On", "Absolute Path"
+            "Created On", "Machine", "IP Address", "MAC Address", "Absolute Path"
         };
 
         private static readonly double[] ComparisonColWidths =
@@ -21,21 +21,21 @@ namespace CheckSumPro.Services
             12, 12, 26, 24, 12,
             16, 14, 14, 14, 20, 36,
             44, 68, 68, 36, 44, 44,
-            20, 54
+            20, 18, 16, 20, 54
         };
 
         private static readonly string[] DuplicateHeaders =
         {
             "Group #", "Files In Group", "File Name", "Extension", "File Size (Bytes)",
             "File Size", "Reclaimable (Bytes)", "Reclaimable", "Last Modified",
-            "Machine", "Directory Path", "Relative Path", "SHA-256 Hash", "Absolute Path"
+            "Machine", "IP Address", "MAC Address", "Directory Path", "Relative Path", "SHA-256 Hash", "Absolute Path"
         };
 
         private static readonly double[] DuplicateColWidths =
         {
             10, 14, 28, 12, 18,
             14, 18, 14, 20,
-            18, 40, 36, 68, 54
+            18, 16, 20, 40, 36, 68, 54
         };
 
         public static void ExportComparison(
@@ -74,6 +74,9 @@ namespace CheckSumPro.Services
                 r.Sha1Hash ?? string.Empty,
                 r.Sha512Hash ?? string.Empty,
                 r.CreatedOn?.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) ?? string.Empty,
+                r.MachineName,
+                r.IpAddress,
+                r.MACAddress,
                 r.FileAbsolutePath
             }).ToList();
 
@@ -123,6 +126,8 @@ namespace CheckSumPro.Services
                 r.ReclaimableDisplay,
                 r.LastModifiedOn?.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) ?? string.Empty,
                 r.MachineName,
+                r.IpAddress,
+                r.MACAddress,
                 r.DirectoryPath,
                 r.FileRelativePath,
                 r.Hash,
@@ -247,6 +252,9 @@ namespace CheckSumPro.Services
                 sb.AppendLine($"<td class=\"mono\">{WebUtility.HtmlEncode(r.Sha1Hash ?? string.Empty)}</td>");
                 sb.AppendLine($"<td class=\"mono\">{WebUtility.HtmlEncode(r.Sha512Hash ?? string.Empty)}</td>");
                 sb.AppendLine($"<td>{r.CreatedOn?.ToString("yyyy-MM-dd HH:mm:ss")}</td>");
+                sb.AppendLine($"<td>{WebUtility.HtmlEncode(r.MachineName)}</td>");
+                sb.AppendLine($"<td>{WebUtility.HtmlEncode(r.IpAddress)}</td>");
+                sb.AppendLine($"<td>{WebUtility.HtmlEncode(r.MACAddress)}</td>");
                 sb.AppendLine($"<td>{WebUtility.HtmlEncode(r.FileAbsolutePath)}</td>");
                 sb.AppendLine("</tr>");
             }
@@ -301,6 +309,8 @@ namespace CheckSumPro.Services
                 sb.AppendLine($"<td>{WebUtility.HtmlEncode(r.ReclaimableDisplay)}</td>");
                 sb.AppendLine($"<td>{r.LastModifiedOn?.ToString("yyyy-MM-dd HH:mm:ss")}</td>");
                 sb.AppendLine($"<td>{WebUtility.HtmlEncode(r.MachineName)}</td>");
+                sb.AppendLine($"<td>{WebUtility.HtmlEncode(r.IpAddress)}</td>");
+                sb.AppendLine($"<td>{WebUtility.HtmlEncode(r.MACAddress)}</td>");
                 sb.AppendLine($"<td>{WebUtility.HtmlEncode(r.DirectoryPath)}</td>");
                 sb.AppendLine($"<td>{WebUtility.HtmlEncode(r.FileRelativePath)}</td>");
                 sb.AppendLine($"<td class=\"mono\">{WebUtility.HtmlEncode(r.Hash)}</td>");

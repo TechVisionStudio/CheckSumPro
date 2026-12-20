@@ -40,7 +40,10 @@ namespace CheckSumPro.Services
                         Details = "First appearance (no baseline scan)",
                         FilePath = curr.FilePath,
                         FileAbsolutePath = curr.FileAbsolutePath,
-                        CreatedOn = curr.CreatedOn
+                        CreatedOn = curr.CreatedOn,
+                        MachineName = curr.MachineName,
+                        IpAddress = curr.IpAddress,
+                        MACAddress = curr.MACAddress
                     });
                     result.NewCount++;
                 }
@@ -81,7 +84,10 @@ namespace CheckSumPro.Services
                             Details = "Hash matches baseline scan",
                             FilePath = curr.FilePath,
                             FileAbsolutePath = curr.FileAbsolutePath,
-                            CreatedOn = curr.CreatedOn
+                            CreatedOn = curr.CreatedOn,
+                            MachineName = curr.MachineName,
+                            IpAddress = curr.IpAddress,
+                            MACAddress = curr.MACAddress
                         });
                         result.MatchCount++;
                     }
@@ -121,7 +127,10 @@ namespace CheckSumPro.Services
                                 : "Hash changed since baseline scan",
                             FilePath = curr.FilePath,
                             FileAbsolutePath = curr.FileAbsolutePath,
-                            CreatedOn = curr.CreatedOn
+                            CreatedOn = curr.CreatedOn,
+                            MachineName = curr.MachineName,
+                            IpAddress = curr.IpAddress,
+                            MACAddress = curr.MACAddress
                         });
                         result.MismatchCount++;
                     }
@@ -180,7 +189,10 @@ namespace CheckSumPro.Services
                         Details = $"Renamed from '{oldFile.FileName}' (same directory & hash)",
                         FilePath = curr.FilePath,
                         FileAbsolutePath = curr.FileAbsolutePath,
-                        CreatedOn = curr.CreatedOn
+                        CreatedOn = curr.CreatedOn,
+                        MachineName = curr.MachineName,
+                        IpAddress = curr.IpAddress,
+                        MACAddress = curr.MACAddress
                     });
                     result.RenamedCount++;
                 }
@@ -235,7 +247,10 @@ namespace CheckSumPro.Services
                         Details = $"Moved from '{oldFile.FileRelativePath}' (same hash, different directory)",
                         FilePath = curr.FilePath,
                         FileAbsolutePath = curr.FileAbsolutePath,
-                        CreatedOn = curr.CreatedOn
+                        CreatedOn = curr.CreatedOn,
+                        MachineName = curr.MachineName,
+                        IpAddress = curr.IpAddress,
+                        MACAddress = curr.MACAddress
                     });
                     result.MovedCount++;
                 }
@@ -257,7 +272,10 @@ namespace CheckSumPro.Services
                         Details = "Appeared for the first time",
                         FilePath = curr.FilePath,
                         FileAbsolutePath = curr.FileAbsolutePath,
-                        CreatedOn = curr.CreatedOn
+                        CreatedOn = curr.CreatedOn,
+                        MachineName = curr.MachineName,
+                        IpAddress = curr.IpAddress,
+                        MACAddress = curr.MACAddress
                     });
                     result.NewCount++;
                 }
@@ -286,7 +304,10 @@ namespace CheckSumPro.Services
                     Details = "Present in baseline scan, not found in target scan",
                     FilePath = prev.FilePath,
                     FileAbsolutePath = prev.FileAbsolutePath,
-                    CreatedOn = prev.CreatedOn
+                    CreatedOn = prev.CreatedOn,
+                    MachineName = prev.MachineName,
+                    IpAddress = prev.IpAddress,
+                    MACAddress = prev.MACAddress
                 });
                 result.DeletedCount++;
             }
