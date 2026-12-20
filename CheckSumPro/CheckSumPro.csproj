@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CheckSumPro</RootNamespace>
+    <AssemblyName>CheckSumPro</AssemblyName>
+    <Authors>Hiren Patel</Authors>
+    <Company>Tech Vision Studio (https://techvisionstudio.in/)</Company>
+    <Product>CheckSum Pro</Product>
+    <Copyright>Copyright © Tech Vision Studio - Hiren Patel</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <Target Name="SignOutputExe" AfterTargets="Build" Condition="'$(OS)' == 'Windows_NT' And '$(SkipCodeSign)' != 'true' And Exists('$(TargetDir)$(AssemblyName).exe') And Exists('$(MSBuildProjectDirectory)\..\certs\sign-exe.ps1')">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\certs\sign-exe.ps1&quot; -TargetExe &quot;$(TargetDir)$(AssemblyName).exe&quot;" ContinueOnError="WarnAndContinue" />
+  </Target>
+
+  <Target Name="SignPublishedExe" AfterTargets="Publish" Condition="'$(OS)' == 'Windows_NT' And '$(SkipCodeSign)' != 'true' And '$(PublishDir)' != '' And Exists('$(PublishDir)$(AssemblyName).exe') And Exists('$(MSBuildProjectDirectory)\..\certs\sign-exe.ps1')">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\certs\sign-exe.ps1&quot; -TargetExe &quot;$(PublishDir)$(AssemblyName).exe&quot;" ContinueOnError="WarnAndContinue" />
+  </Target>
+
+</Project>
