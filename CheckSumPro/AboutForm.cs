@@ -5,6 +5,10 @@ namespace CheckSumPro
     public partial class AboutForm : Form
     {
         private const string CompanyUrl = "https://techvisionstudio.in/";
+        private const string GitHubPersonalUrl = "https://github.com/HirenPatelhv";
+        private const string GitHubOrgUrl = "https://github.com/TechVisionStudio";
+        private const string LinkedInUrl = "https://www.linkedin.com/in/hirenpatelhv";
+        private const string StackOverflowUrl = "https://stackoverflow.com/users/hirenpatelhv";
 
         public AboutForm()
         {
@@ -19,25 +23,28 @@ namespace CheckSumPro
             pbIcon.Image = AppIcons.AppShield.ToBitmap();
         }
 
-        private void lnkCompany_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            OpenCompanyWebsite();
-        }
+        private void lnkCompany_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e) => OpenCompanyWebsite();
+        private void lnkGitHubPersonal_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e) => OpenUrl(GitHubPersonalUrl);
+        private void lnkGitHubOrg_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e) => OpenUrl(GitHubOrgUrl);
+        private void lnkLinkedIn_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e) => OpenUrl(LinkedInUrl);
+        private void lnkStackOverflow_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e) => OpenUrl(StackOverflowUrl);
 
-        public static void OpenCompanyWebsite()
+        public static void OpenCompanyWebsite() => OpenUrl(CompanyUrl);
+
+        public static void OpenUrl(string url)
         {
             try
             {
                 Process.Start(new ProcessStartInfo
                 {
-                    FileName = CompanyUrl,
+                    FileName = url,
                     UseShellExecute = true
                 });
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    $"Could not open browser:\n{ex.Message}\n\nVisit: {CompanyUrl}",
+                    $"Could not open browser:\n{ex.Message}\n\nVisit: {url}",
                     "Open Link",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);

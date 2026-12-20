@@ -22,6 +22,14 @@ namespace CheckSumPro
             lblVersion = new Label();
             lblDescription = new Label();
             grpDeveloper = new GroupBox();
+            lblStackOverflow = new Label();
+            lnkStackOverflow = new LinkLabel();
+            lblLinkedIn = new Label();
+            lnkLinkedIn = new LinkLabel();
+            lblGitHubOrg = new Label();
+            lnkGitHubOrg = new LinkLabel();
+            lblGitHubPersonal = new Label();
+            lnkGitHubPersonal = new LinkLabel();
             lblWebsiteUrl = new Label();
             lblTagline = new Label();
             lnkCompany = new LinkLabel();
@@ -46,7 +54,7 @@ namespace CheckSumPro
             lblAppName.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             lblAppName.Location = new Point(82, 20);
             lblAppName.Name = "lblAppName";
-            lblAppName.Size = new Size(243, 25);
+            lblAppName.Size = new Size(146, 25);
             lblAppName.TabIndex = 1;
             lblAppName.Text = "CheckSum Pro";
             // 
@@ -65,20 +73,28 @@ namespace CheckSumPro
             lblDescription.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblDescription.Location = new Point(22, 86);
             lblDescription.Name = "lblDescription";
-            lblDescription.Size = new Size(424, 38);
+            lblDescription.Size = new Size(444, 38);
             lblDescription.TabIndex = 3;
             lblDescription.Text = "Recursive file integrity hashing tool with SQL Server history tracking, scan comparison, duplicate detection, and multi-algorithm verification.";
             // 
             // grpDeveloper
             // 
             grpDeveloper.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            grpDeveloper.Controls.Add(lblStackOverflow);
+            grpDeveloper.Controls.Add(lnkStackOverflow);
+            grpDeveloper.Controls.Add(lblLinkedIn);
+            grpDeveloper.Controls.Add(lnkLinkedIn);
+            grpDeveloper.Controls.Add(lblGitHubOrg);
+            grpDeveloper.Controls.Add(lnkGitHubOrg);
+            grpDeveloper.Controls.Add(lblGitHubPersonal);
+            grpDeveloper.Controls.Add(lnkGitHubPersonal);
             grpDeveloper.Controls.Add(lblWebsiteUrl);
             grpDeveloper.Controls.Add(lblTagline);
             grpDeveloper.Controls.Add(lnkCompany);
             grpDeveloper.Controls.Add(lblDeveloperName);
             grpDeveloper.Location = new Point(22, 134);
             grpDeveloper.Name = "grpDeveloper";
-            grpDeveloper.Size = new Size(424, 114);
+            grpDeveloper.Size = new Size(444, 224);
             grpDeveloper.TabIndex = 4;
             grpDeveloper.TabStop = false;
             grpDeveloper.Text = "Developed By";
@@ -125,10 +141,90 @@ namespace CheckSumPro
             lblWebsiteUrl.TabIndex = 3;
             lblWebsiteUrl.Text = "https://techvisionstudio.in/";
             // 
+            // lblGitHubPersonal
+            // 
+            lblGitHubPersonal.AutoSize = true;
+            lblGitHubPersonal.Location = new Point(16, 120);
+            lblGitHubPersonal.Name = "lblGitHubPersonal";
+            lblGitHubPersonal.Size = new Size(92, 15);
+            lblGitHubPersonal.TabIndex = 4;
+            lblGitHubPersonal.Text = "GitHub (Dev):";
+            // 
+            // lnkGitHubPersonal
+            // 
+            lnkGitHubPersonal.AutoSize = true;
+            lnkGitHubPersonal.Location = new Point(116, 120);
+            lnkGitHubPersonal.Name = "lnkGitHubPersonal";
+            lnkGitHubPersonal.Size = new Size(165, 15);
+            lnkGitHubPersonal.TabIndex = 5;
+            lnkGitHubPersonal.TabStop = true;
+            lnkGitHubPersonal.Text = "https://github.com/HirenPatelhv";
+            lnkGitHubPersonal.LinkClicked += lnkGitHubPersonal_LinkClicked;
+            // 
+            // lblGitHubOrg
+            // 
+            lblGitHubOrg.AutoSize = true;
+            lblGitHubOrg.Location = new Point(16, 144);
+            lblGitHubOrg.Name = "lblGitHubOrg";
+            lblGitHubOrg.Size = new Size(92, 15);
+            lblGitHubOrg.TabIndex = 6;
+            lblGitHubOrg.Text = "GitHub (Studio):";
+            // 
+            // lnkGitHubOrg
+            // 
+            lnkGitHubOrg.AutoSize = true;
+            lnkGitHubOrg.Location = new Point(116, 144);
+            lnkGitHubOrg.Name = "lnkGitHubOrg";
+            lnkGitHubOrg.Size = new Size(190, 15);
+            lnkGitHubOrg.TabIndex = 7;
+            lnkGitHubOrg.TabStop = true;
+            lnkGitHubOrg.Text = "https://github.com/TechVisionStudio";
+            lnkGitHubOrg.LinkClicked += lnkGitHubOrg_LinkClicked;
+            // 
+            // lblLinkedIn
+            // 
+            lblLinkedIn.AutoSize = true;
+            lblLinkedIn.Location = new Point(16, 168);
+            lblLinkedIn.Name = "lblLinkedIn";
+            lblLinkedIn.Size = new Size(57, 15);
+            lblLinkedIn.TabIndex = 8;
+            lblLinkedIn.Text = "LinkedIn:";
+            // 
+            // lnkLinkedIn
+            // 
+            lnkLinkedIn.AutoSize = true;
+            lnkLinkedIn.Location = new Point(116, 168);
+            lnkLinkedIn.Name = "lnkLinkedIn";
+            lnkLinkedIn.Size = new Size(218, 15);
+            lnkLinkedIn.TabIndex = 9;
+            lnkLinkedIn.TabStop = true;
+            lnkLinkedIn.Text = "https://www.linkedin.com/in/hirenpatelhv";
+            lnkLinkedIn.LinkClicked += lnkLinkedIn_LinkClicked;
+            // 
+            // lblStackOverflow
+            // 
+            lblStackOverflow.AutoSize = true;
+            lblStackOverflow.Location = new Point(16, 192);
+            lblStackOverflow.Name = "lblStackOverflow";
+            lblStackOverflow.Size = new Size(88, 15);
+            lblStackOverflow.TabIndex = 10;
+            lblStackOverflow.Text = "Stack Overflow:";
+            // 
+            // lnkStackOverflow
+            // 
+            lnkStackOverflow.AutoSize = true;
+            lnkStackOverflow.Location = new Point(116, 192);
+            lnkStackOverflow.Name = "lnkStackOverflow";
+            lnkStackOverflow.Size = new Size(236, 15);
+            lnkStackOverflow.TabIndex = 11;
+            lnkStackOverflow.TabStop = true;
+            lnkStackOverflow.Text = "https://stackoverflow.com/users/hirenpatelhv";
+            lnkStackOverflow.LinkClicked += lnkStackOverflow_LinkClicked;
+            // 
             // btnClose
             // 
             btnClose.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnClose.Location = new Point(358, 262);
+            btnClose.Location = new Point(378, 372);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(88, 28);
             btnClose.TabIndex = 5;
@@ -142,14 +238,14 @@ namespace CheckSumPro
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnClose;
-            ClientSize = new Size(468, 306);
+            ClientSize = new Size(488, 416);
             Controls.Add(btnClose);
             Controls.Add(grpDeveloper);
             Controls.Add(lblDescription);
             Controls.Add(lblVersion);
             Controls.Add(lblAppName);
             Controls.Add(pbIcon);
-            MinimumSize = new Size(460, 320);
+            MinimumSize = new Size(480, 440);
             Name = "AboutForm";
             StartPosition = FormStartPosition.CenterParent;
             Text = "About CheckSum Pro";
@@ -172,6 +268,14 @@ namespace CheckSumPro
         private LinkLabel lnkCompany;
         private Label lblTagline;
         private Label lblWebsiteUrl;
+        private Label lblGitHubPersonal;
+        private LinkLabel lnkGitHubPersonal;
+        private Label lblGitHubOrg;
+        private LinkLabel lnkGitHubOrg;
+        private Label lblLinkedIn;
+        private LinkLabel lnkLinkedIn;
+        private Label lblStackOverflow;
+        private LinkLabel lnkStackOverflow;
         private Button btnClose;
     }
 }

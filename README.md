@@ -4,6 +4,10 @@ A Windows Forms (.NET 8) file-integrity and audit tool backed by SQL Server. Rec
 
 Developed by **Hiren Patel** — [Tech Vision Studio](https://techvisionstudio.in/) (*Web & Mobile App Development Company in Surat, India*).
 
+- GitHub: [HirenPatelhv](https://github.com/HirenPatelhv) | [TechVisionStudio](https://github.com/TechVisionStudio)
+- LinkedIn: [hirenpatelhv](https://www.linkedin.com/in/hirenpatelhv)
+- Stack Overflow: [hirenpatelhv](https://stackoverflow.com/users/hirenpatelhv)
+
 ---
 
 ## Features

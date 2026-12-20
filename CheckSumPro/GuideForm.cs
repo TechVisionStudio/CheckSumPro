@@ -69,7 +69,11 @@ namespace CheckSumPro
             AppendBody(rtb,
                 "Developed by: Hiren Patel\n" +
                 "Company: Tech Vision Studio — Web & Mobile App Development Company in Surat, India\n" +
-                "Website: https://techvisionstudio.in/");
+                "Website: https://techvisionstudio.in/\n" +
+                "GitHub (Personal): https://github.com/HirenPatelhv\n" +
+                "GitHub (Studio): https://github.com/TechVisionStudio\n" +
+                "LinkedIn: https://www.linkedin.com/in/hirenpatelhv\n" +
+                "Stack Overflow: https://stackoverflow.com/users/hirenpatelhv");
 
             rtb.Select(0, 0);
         }
